@@ -1783,110 +1783,96 @@
     .programme-finder {
       background: var(--off-white);
       border-bottom: 1px solid var(--grey-300);
-      padding: 2.5rem 0;
+      padding: 1.35rem 0;
     }
 
-    .finder-box {
-      background: var(--white);
-      border: 1px solid var(--grey-300);
-      border-top: 3px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 1.75rem 2rem;
-      box-shadow: 0 6px 24px rgba(18, 25, 43, .06);
-    }
-
-    .finder-box__head {
+    .finder-bar {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.1rem;
+      align-items: center;
+      gap: 1.25rem;
     }
 
-    .finder-box__head h2 {
-      font-size: clamp(1.15rem, 2vw, 1.45rem);
+    .finder-bar__label {
+      font-size: .82rem;
       font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
       color: var(--navy);
-      line-height: 1.25;
-    }
-
-    .finder-box__head p {
-      font-size: .84rem;
-      color: var(--grey-500);
+      white-space: nowrap;
+      border-left: 3px solid var(--gold);
+      padding-left: .6rem;
     }
 
     .finder-form {
-      display: grid;
-      grid-template-columns: 1fr 200px auto;
-      gap: .75rem;
+      flex: 1;
+      display: flex;
       align-items: stretch;
+      background: var(--white);
+      border: 1px solid var(--grey-300);
+      border-radius: 50px;
+      padding: .25rem;
+      box-shadow: 0 2px 12px rgba(18, 25, 43, .05);
+      transition: border-color var(--t), box-shadow var(--t);
+    }
+
+    .finder-form:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 4px 18px rgba(139, 105, 20, .14);
     }
 
     .finder-input-wrap {
+      flex: 1;
       position: relative;
       display: flex;
       align-items: center;
+      min-width: 0;
     }
 
     .finder-input-wrap svg {
       position: absolute;
-      left: .9rem;
-      width: 18px;
-      height: 18px;
+      left: 1rem;
+      width: 16px;
+      height: 16px;
       fill: var(--grey-500);
       pointer-events: none;
     }
 
     .finder-input {
       width: 100%;
-      padding: .8rem 1rem .8rem 2.65rem;
+      padding: .62rem .85rem .62rem 2.55rem;
       font-family: inherit;
-      font-size: .9rem;
+      font-size: .86rem;
       color: var(--navy);
-      background: var(--grey-100);
-      border: 1px solid var(--grey-300);
-      border-radius: var(--radius);
+      background: transparent;
+      border: none;
       outline: none;
-      transition: border-color var(--t), background var(--t);
-    }
-
-    .finder-input:focus {
-      border-color: var(--gold);
-      background: var(--white);
     }
 
     .finder-select {
-      padding: .8rem .9rem;
+      padding: .62rem .9rem;
       font-family: inherit;
-      font-size: .88rem;
+      font-size: .82rem;
       font-weight: 600;
-      color: var(--navy);
-      background: var(--grey-100);
-      border: 1px solid var(--grey-300);
-      border-radius: var(--radius);
+      color: var(--grey-800);
+      background: transparent;
+      border: none;
+      border-left: 1px solid var(--grey-300);
       outline: none;
       cursor: pointer;
-    }
-
-    .finder-select:focus {
-      border-color: var(--gold);
-      background: var(--white);
     }
 
     .finder-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: .45rem;
-      padding: .8rem 1.5rem;
+      padding: .62rem 1.4rem;
       font-family: inherit;
-      font-size: .88rem;
+      font-size: .82rem;
       font-weight: 700;
       color: var(--white);
       background: var(--gold);
       border: none;
-      border-radius: var(--radius);
+      border-radius: 50px;
       cursor: pointer;
       white-space: nowrap;
       transition: background var(--t);
@@ -1896,38 +1882,27 @@
       background: var(--gold-light);
     }
 
-    .finder-tags {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: .5rem;
-      margin-top: 1rem;
-      font-size: .78rem;
-      color: var(--grey-500);
-    }
-
-    .finder-tags a {
-      display: inline-block;
-      padding: .25rem .7rem;
-      background: var(--gold-bg);
-      color: var(--gold);
-      font-weight: 600;
-      border-radius: 20px;
-      transition: background var(--t), color var(--t);
-    }
-
-    .finder-tags a:hover {
-      background: var(--gold);
-      color: var(--white);
-    }
-
     @media (max-width: 760px) {
-      .finder-box {
-        padding: 1.25rem;
+      .finder-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: .75rem;
       }
 
       .finder-form {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        border-radius: var(--radius);
+        padding: .5rem;
+        gap: .4rem;
+      }
+
+      .finder-select {
+        border-left: none;
+        border-top: 1px solid var(--grey-100);
+      }
+
+      .finder-btn {
+        border-radius: var(--radius);
       }
     }
 
@@ -2211,16 +2186,10 @@
   </section>
 
   <!-- 4.5. PROGRAMME FINDER -->
-  <section class="programme-finder" id="programme-finder" aria-labelledby="finder-heading">
+  <section class="programme-finder" id="programme-finder" aria-label="Programme Finder">
     <div class="container">
-      <div class="finder-box">
-        <div class="finder-box__head">
-          <div>
-            <span class="section-label">Academics</span>
-            <h2 id="finder-heading">Programme Finder</h2>
-          </div>
-          <p>Explore over 100 accredited undergraduate &amp; postgraduate programmes</p>
-        </div>
+      <div class="finder-bar">
+        <span class="finder-bar__label">Programme Finder</span>
         <form class="finder-form" action="academics.html" method="get" role="search" aria-label="Search academic programmes">
           <div class="finder-input-wrap">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2234,17 +2203,10 @@
             <option value="">All Levels</option>
             <option value="undergraduate">Undergraduate</option>
             <option value="postgraduate">Postgraduate</option>
-            <option value="diploma">Diploma &amp; Certificate</option>
+            <option value="diploma">Diploma</option>
           </select>
-          <button type="submit" class="finder-btn">Find Programme</button>
+          <button type="submit" class="finder-btn">Search</button>
         </form>
-        <div class="finder-tags">
-          <span>Popular:</span>
-          <a href="academics.html">Undergraduate</a>
-          <a href="school.html">Postgraduate</a>
-          <a href="faculty.html">Faculties</a>
-          <a href="department.html">Departments</a>
-        </div>
       </div>
     </div>
   </section>
