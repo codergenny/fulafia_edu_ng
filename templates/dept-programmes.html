@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Academic Programmes – Department of Architecture, Federal University Lafia.">
+  <title>Programmes | Department of Architecture | FULAFIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --gold:#8B6914;--gold-light:#A07820;--gold-bg:#f5edd6;
+      --navy:#12192B;--navy-mid:#1e2d4a;--white:#ffffff;
+      --off-white:#f8f8f6;--grey-100:#f1f2f4;--grey-300:#d1d5db;
+      --grey-500:#6b7280;--grey-800:#1f2937;--body-text:#2c2c2c;
+      --radius:6px;--t:.2s ease;--max-w:1180px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:16px;scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,sans-serif;color:var(--body-text);background:var(--white);-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    ul,ol{list-style:none}
+    .container{width:100%;max-width:var(--max-w);margin:0 auto;padding:0 1.25rem}
+
+    /* TOP BAR */
+    .top-bar{background:var(--navy);border-bottom:2px solid var(--gold);padding:.6rem 0}
+    .top-bar .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .top-bar__brand{display:flex;align-items:center;gap:.75rem;color:var(--white)}
+    .top-bar__brand img{width:38px;height:38px;object-fit:contain;flex-shrink:0}
+    .top-bar__name{font-size:.82rem;font-weight:700;line-height:1.2}
+    .top-bar__sub{font-size:.66rem;color:rgba(255,255,255,.5);letter-spacing:.03em;margin-top:.1rem}
+    .top-bar__back{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.6);display:inline-flex;align-items:center;gap:.3rem;transition:color var(--t)}
+    .top-bar__back:hover{color:var(--gold-light)}
+
+    /* DEPT NAV */
+    .dept-nav{background:var(--white);border-bottom:1px solid var(--grey-300);position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+    .dept-nav .container{display:flex;align-items:stretch;justify-content:space-between;min-height:56px}
+    .dept-nav__brand{display:flex;align-items:center;gap:.65rem;padding:.45rem 0;flex-shrink:0}
+    .dept-nav__name{font-size:.88rem;font-weight:800;color:var(--navy);white-space:nowrap}
+    .nav-links{display:flex;align-items:stretch}
+    .nav-links li{position:relative;display:flex}
+    .nav-links a{display:flex;align-items:center;padding:0 1rem;font-size:.85rem;font-weight:600;color:var(--grey-800);white-space:nowrap;border-bottom:3px solid transparent;transition:color var(--t),border-color var(--t)}
+    .nav-links a:hover,.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold)}
+    .nav-links li.has-dropdown>a::after{content:'';display:inline-block;width:5px;height:5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:.4rem;margin-top:-2px}
+    .dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:200px;background:var(--white);border:1px solid var(--grey-300);border-top:2px solid var(--gold);border-radius:0 0 var(--radius) var(--radius);box-shadow:0 12px 32px rgba(0,0,0,.1);z-index:300;padding:.4rem 0}
+    .dropdown-menu a{display:block;padding:.55rem 1.1rem;font-size:.82rem;font-weight:500;color:var(--grey-800);border-bottom:none}
+    .dropdown-menu a:hover{background:var(--gold-bg);color:var(--gold)}
+    .nav-links li.has-dropdown:hover .dropdown-menu{display:block}
+    .nav-toggle{display:none}
+    .nav-toggle-label{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:.5rem;margin-left:auto}
+    .nav-toggle-label span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px}
+    .nav-links li.nav-item--portal{align-items:center;padding:0 .35rem}
+    .nav-links a.nav-portal-btn{display:inline-flex;align-items:center;gap:.35rem;background:var(--gold);color:var(--white)!important;padding:.38rem .9rem;border-radius:20px;font-size:.8rem;font-weight:700;border-bottom:none!important;line-height:1;box-shadow:0 2px 6px rgba(139,105,20,.25);transition:background var(--t),transform var(--t)}
+    .nav-links a.nav-portal-btn:hover{background:var(--gold-light);transform:translateY(-1px)}
+    .nav-links a.nav-portal-btn svg{width:13px;height:13px;fill:currentColor;flex-shrink:0}
+
+    /* PAGE BANNER & BREADCRUMB */
+    .page-banner{background:var(--navy);border-bottom:3px solid var(--gold);padding:2.2rem 0}
+    .page-banner .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .page-banner__eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.35rem}
+    .page-banner h1{font-size:clamp(1.35rem,3vw,2rem);font-weight:800;color:var(--white);line-height:1.2}
+    .page-banner__back{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:700;color:rgba(255,255,255,.78);border:1.5px solid rgba(255,255,255,.28);padding:.45rem .9rem;border-radius:4px;white-space:nowrap;transition:border-color var(--t),color var(--t)}
+    .page-banner__back:hover{border-color:var(--gold-light);color:var(--gold-light)}
+    .breadcrumb{background:var(--off-white);border-bottom:1px solid var(--grey-100);padding:.65rem 0}
+    .breadcrumb ol{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;font-size:.75rem;color:var(--grey-500);list-style:none;padding:0;margin:0}
+    .breadcrumb li+li::before{content:'/';color:var(--grey-300);margin-right:.4rem}
+    .breadcrumb a{color:var(--gold);font-weight:600}
+    .breadcrumb li:last-child{color:var(--grey-800);font-weight:600}
+
+    /* CLASSIFIED PROGRAMMES */
+    .prog-section{padding:3.5rem 0 4.5rem}
+    .prog-cat{margin-bottom:3rem}
+    .prog-cat:last-child{margin-bottom:0}
+    .prog-cat__header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+    .prog-cat__header h2{font-size:1.1rem;font-weight:800;color:var(--navy);white-space:nowrap}
+    .prog-cat__line{flex:1;height:1px;background:var(--grey-300)}
+    .prog-cat__count{font-size:.72rem;font-weight:700;color:var(--gold);background:var(--gold-bg);padding:.22rem .7rem;border-radius:20px;white-space:nowrap}
+    .prog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+    .prog-card{background:var(--white);border:1px solid var(--grey-300);border-top:3px solid var(--gold);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;transition:box-shadow var(--t),border-color var(--t)}
+    .prog-card:hover{box-shadow:0 8px 24px rgba(18,25,43,.09);border-color:var(--gold)}
+    .prog-card__badge{display:inline-block;align-self:flex-start;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:var(--gold-bg);padding:.2rem .6rem;border-radius:20px;margin-bottom:.75rem}
+    .prog-card__title{font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:.55rem}
+    .prog-card__desc{font-size:.86rem;color:var(--grey-500);line-height:1.65;flex:1;margin-bottom:1rem}
+    .prog-card__meta{font-size:.78rem;color:var(--grey-800);padding-top:.8rem;border-top:1px solid var(--grey-100);display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+    .prog-card__meta span strong{color:var(--navy)}
+
+    /* CONTACT CTA & FOOTER */
+    .contact-cta{background:var(--navy);border-top:3px solid var(--gold);padding:3.5rem 0}
+    .cta-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+    .cta-text h2{font-size:clamp(1.25rem,2.5vw,1.7rem);font-weight:800;color:var(--white);margin-bottom:.4rem}
+    .cta-text p{font-size:.9rem;color:rgba(255,255,255,.68);line-height:1.6}
+    .cta-btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--gold);color:var(--white);font-size:.9rem;font-weight:700;padding:.85rem 1.65rem;border-radius:var(--radius);white-space:nowrap;transition:background var(--t)}
+    .cta-btn:hover{background:var(--gold-light)}
+    .cta-btn svg{width:17px;height:17px;fill:currentColor;flex-shrink:0}
+    .footer{background:#0c111e;color:rgba(255,255,255,.6);padding:3rem 0 1.5rem}
+    .footer .container:first-child{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem;padding-bottom:2.2rem;border-bottom:1px solid rgba(255,255,255,.08)}
+    .footer__brand img{width:40px;height:40px;object-fit:contain;margin-bottom:.75rem}
+    .footer__brand p{font-size:.78rem;line-height:1.65}
+    .footer__col h4{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.85rem}
+    .footer__col li{margin-bottom:.5rem}
+    .footer__col a{font-size:.82rem;transition:color var(--t)}
+    .footer__col a:hover{color:var(--white)}
+    .footer__bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:1.4rem;font-size:.75rem;color:rgba(255,255,255,.35)}
+    .footer__bottom a{color:var(--gold-light);font-weight:600}
+
+    @media(max-width:768px){
+      .nav-toggle-label{display:flex}
+      .nav-links{display:none;position:fixed;top:0;right:0;bottom:0;width:82%;max-width:300px;background:var(--white);flex-direction:column;border-left:3px solid var(--gold);box-shadow:-8px 0 40px rgba(0,0,0,.25);z-index:300;overflow-y:auto;padding-top:4rem}
+      .nav-toggle:checked~.nav-links{display:flex}
+      .nav-links li{display:block;width:100%}
+      .nav-links a{padding:.9rem 1.25rem;border-bottom:1px solid var(--grey-100);border-bottom-color:transparent;border-left:3px solid transparent;min-height:48px}
+      .nav-links a:hover,.nav-links a.active{border-left-color:var(--gold);background:var(--gold-bg)}
+      .nav-links li.nav-item--portal{padding:.5rem 1.25rem;width:100%}
+      .nav-links a.nav-portal-btn{width:100%;justify-content:center;padding:.75rem 1rem;border-radius:6px;min-height:44px;box-shadow:none}
+      .prog-grid{grid-template-columns:1fr}
+      .footer .container:first-child{grid-template-columns:1fr;gap:1.5rem}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container">
+      <a href="https://fulafia.edu.ng" class="top-bar__brand">
+        <img src="../assets/Logo.png" alt="Federal University Lafia logo" width="38" height="38">
+        <div>
+          <div class="top-bar__name">Federal University Lafia</div>
+          <div class="top-bar__sub">Integrity &middot; Innovation &middot; Excellence</div>
+        </div>
+      </a>
+      <a href="https://fulafia.edu.ng" class="top-bar__back">&larr; Main University Site</a>
+    </div>
+  </div>
+
+  <!-- DEPT NAV -->
+  <nav class="dept-nav" aria-label="Department navigation">
+    <div class="container">
+      <div class="dept-nav__brand">
+        <span class="dept-nav__name">Dept. of Architecture</span>
+      </div>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </label>
+      <ul class="nav-links" role="menubar">
+        <li><a href="department.html">Home</a></li>
+        <li><a href="dept-programmes.html" class="active">Programmes</a></li>
+        <li><a href="dept-staff.html">Staff</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="news.html">News and Events</a></li>
+        <li class="nav-item--portal"><a href="https://portal.fulafia.edu.ng" target="_blank" rel="noopener" class="nav-portal-btn" aria-label="Access FULAFIA Portal"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5zM5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg><span>Portal</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner" role="banner">
+    <div class="container">
+      <div>
+        <p class="page-banner__eyebrow">Department of Architecture</p>
+        <h1>Academic Programmes</h1>
+      </div>
+      <a href="department.html" class="page-banner__back">&larr; Department Home</a>
+    </div>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="container">
+      <ol>
+        <li><a href="https://fulafia.edu.ng">FULAFIA</a></li>
+        <li><a href="department.html">Department of Architecture</a></li>
+        <li>Programmes</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- CLASSIFIED PROGRAMMES -->
+  <section class="prog-section" aria-label="Classified Academic Programmes">
+    <div class="container">
+
+      <!-- 1. UNDERGRADUATE -->
+      <div class="prog-cat">
+        <div class="prog-cat__header">
+          <h2>Undergraduate Programmes</h2>
+          <div class="prog-cat__line"></div>
+          <span class="prog-cat__count">1 Programme</span>
+        </div>
+        <div class="prog-grid">
+          <article class="prog-card">
+            <span class="prog-card__badge">B.Sc. (Hons)</span>
+            <h3 class="prog-card__title">B.Sc. Architecture</h3>
+            <p class="prog-card__desc">Core studio-based undergraduate training covering architectural design, building construction, structural systems, environmental science, and urban design.</p>
+            <div class="prog-card__meta">
+              <span><strong>Duration:</strong> 4 Years</span>
+              <span><strong>Mode:</strong> Full-Time</span>
+              <span><strong>Entry:</strong> UTME / Direct Entry</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 2. POSTGRADUATE DIPLOMA -->
+      <div class="prog-cat">
+        <div class="prog-cat__header">
+          <h2>Postgraduate Diploma (PGD)</h2>
+          <div class="prog-cat__line"></div>
+          <span class="prog-cat__count">1 Programme</span>
+        </div>
+        <div class="prog-grid">
+          <article class="prog-card">
+            <span class="prog-card__badge">PGD</span>
+            <h3 class="prog-card__title">PGD Architecture &amp; Environmental Design</h3>
+            <p class="prog-card__desc">Bridge programme for graduates from allied built-environment disciplines seeking foundational architectural design and technical competencies.</p>
+            <div class="prog-card__meta">
+              <span><strong>Duration:</strong> 12&ndash;18 Months</span>
+              <span><strong>Mode:</strong> Full-Time / Part-Time</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 3. MASTER'S PROGRAMMES -->
+      <div class="prog-cat">
+        <div class="prog-cat__header">
+          <h2>Master&rsquo;s Programmes</h2>
+          <div class="prog-cat__line"></div>
+          <span class="prog-cat__count">2 Programmes</span>
+        </div>
+        <div class="prog-grid">
+          <article class="prog-card">
+            <span class="prog-card__badge">M.Sc.</span>
+            <h3 class="prog-card__title">M.Sc. Architecture</h3>
+            <p class="prog-card__desc">Professional master&rsquo;s degree qualifying graduates for ARCON registration, focusing on advanced design studio, building economics, and professional practice.</p>
+            <div class="prog-card__meta">
+              <span><strong>Duration:</strong> 2 Years</span>
+              <span><strong>Mode:</strong> Full-Time</span>
+            </div>
+          </article>
+          <article class="prog-card">
+            <span class="prog-card__badge">M.Sc.</span>
+            <h3 class="prog-card__title">M.Sc. Sustainable Urban Design</h3>
+            <p class="prog-card__desc">Interdisciplinary postgraduate training in climate-resilient cities, green infrastructure, and sustainable human settlements.</p>
+            <div class="prog-card__meta">
+              <span><strong>Duration:</strong> 18&ndash;24 Months</span>
+              <span><strong>Mode:</strong> Full-Time</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 4. DOCTORAL PROGRAMMES -->
+      <div class="prog-cat">
+        <div class="prog-cat__header">
+          <h2>Doctoral Programmes (Ph.D.)</h2>
+          <div class="prog-cat__line"></div>
+          <span class="prog-cat__count">1 Programme</span>
+        </div>
+        <div class="prog-grid">
+          <article class="prog-card">
+            <span class="prog-card__badge">Ph.D.</span>
+            <h3 class="prog-card__title">Ph.D. Architecture</h3>
+            <p class="prog-card__desc">Independent doctoral research contributing original scholarship to architectural theory, tropical building technology, and heritage conservation.</p>
+            <div class="prog-card__meta">
+              <span><strong>Duration:</strong> 3&ndash;5 Years</span>
+              <span><strong>Mode:</strong> Full-Time / Part-Time Research</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section class="contact-cta" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <h2 id="cta-heading">Have Questions About Admission?</h2>
+          <p>Contact the Department of Architecture for entry requirements and academic advising.</p>
+        </div>
+        <a href="mailto:architecture@fulafia.edu.ng" class="cta-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          Contact Department
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__brand">
+        <img src="../assets/Logo.png" alt="FULAFIA logo" width="40" height="40" loading="lazy">
+        <p>Department of Architecture<br>Federal University Lafia, PMB 146,<br>Lafia, Nasarawa State, Nigeria.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="department.html">Department Home</a></li>
+          <li><a href="dept-programmes.html">Programmes</a></li>
+          <li><a href="dept-staff.html">Staff</a></li>
+          <li><a href="news.html">News &amp; Events</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:architecture@fulafia.edu.ng">architecture@fulafia.edu.ng</a></li>
+          <li><a href="tel:+2348112990109">+234 811 299 0109</a></li>
+          <li><a href="https://fulafia.edu.ng" target="_blank" rel="noopener">fulafia.edu.ng</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer__bottom">
+        <p>&copy; 2025 Federal University Lafia. All rights reserved.</p>
+        <a href="../index.html">&larr; Template Hub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

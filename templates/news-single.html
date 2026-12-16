@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Faculty Research Colloquium 2025 – Faculty of Environmental Design, Federal University Lafia.">
+  <meta name="description" content="Faculty Research Colloquium 2025 â€“ Faculty of Environmental Design, Federal University Lafia.">
   <title>Faculty Research Colloquium 2025 | FULAFIA News</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +64,48 @@
 
     /* ARTICLE HERO */
     .article-hero{width:100%;aspect-ratio:16/6;overflow:hidden;background:var(--grey-100);position:relative}
+    .article-carousel__radio{display:none}
+    .article-carousel__viewport{width:100%;height:100%;overflow:hidden;position:relative}
+    .article-carousel__track{display:flex;width:300%;height:100%;transition:transform .55s cubic-bezier(.65,0,.35,1);animation:newsAutoSlide 12s infinite cubic-bezier(.65,0,.35,1)}
+    .article-slide{width:33.3333%;height:100%;position:relative;flex-shrink:0}
+    .article-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+    .article-hero__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(18,25,43,.45) 0%,transparent 55%);pointer-events:none}
+    @keyframes newsAutoSlide{
+      0%,26%{transform:translateX(0)}
+      33.33%,59.33%{transform:translateX(-33.3333%)}
+      66.66%,92.66%{transform:translateX(-66.6666%)}
+      100%{transform:translateX(0)}
+    }
+    .article-hero:hover .article-carousel__track{animation-play-state:paused}
+    #news-slide-1:checked ~ .article-carousel__viewport .article-carousel__track{animation:none;transform:translateX(0)}
+    #news-slide-2:checked ~ .article-carousel__viewport .article-carousel__track{animation:none;transform:translateX(-33.3333%)}
+    #news-slide-3:checked ~ .article-carousel__viewport .article-carousel__track{animation:none;transform:translateX(-66.6666%)}
+    .article-carousel__nav{position:absolute;inset:0;pointer-events:none;z-index:10}
+    .article-carousel__arrows{display:none}
+    #news-slide-1:checked ~ .article-carousel__nav .article-carousel__arrows--1,
+    #news-slide-2:checked ~ .article-carousel__nav .article-carousel__arrows--2,
+    #news-slide-3:checked ~ .article-carousel__nav .article-carousel__arrows--3{display:block}
+    .article-carousel__arrows--1{display:block}
+    #news-slide-2:checked ~ .article-carousel__nav .article-carousel__arrows--1,
+    #news-slide-3:checked ~ .article-carousel__nav .article-carousel__arrows--1{display:none}
+    .article-carousel__arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(18,25,43,.58);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;font-size:1.15rem;border:1px solid rgba(255,255,255,.25);transition:background var(--t)}
+    .article-carousel__arrow:hover{background:var(--gold)}
+    .article-carousel__arrow--prev{left:1rem}
+    .article-carousel__arrow--next{right:1rem}
+    .article-carousel__dots{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);display:flex;gap:.5rem;pointer-events:auto}
+    .article-carousel__dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:background var(--t),transform var(--t)}
+    .article-carousel__dot--1{animation:newsDot1 12s infinite}
+    .article-carousel__dot--2{animation:newsDot2 12s infinite}
+    .article-carousel__dot--3{animation:newsDot3 12s infinite}
+    @keyframes newsDot1{0%,26%,100%{background:var(--gold);transform:scale(1.2)}33.33%,92.66%{background:rgba(255,255,255,.45);transform:scale(1)}}
+    @keyframes newsDot2{0%,26%,66.66%,100%{background:rgba(255,255,255,.45);transform:scale(1)}33.33%,59.33%{background:var(--gold);transform:scale(1.2)}}
+    @keyframes newsDot3{0%,59.33%,100%{background:rgba(255,255,255,.45);transform:scale(1)}66.66%,92.66%{background:var(--gold);transform:scale(1.2)}}
+    #news-slide-1:checked ~ .article-carousel__nav .article-carousel__dot,
+    #news-slide-2:checked ~ .article-carousel__nav .article-carousel__dot,
+    #news-slide-3:checked ~ .article-carousel__nav .article-carousel__dot{animation:none}
+    #news-slide-1:checked ~ .article-carousel__nav .article-carousel__dot--1,
+    #news-slide-2:checked ~ .article-carousel__nav .article-carousel__dot--2,
+    #news-slide-3:checked ~ .article-carousel__nav .article-carousel__dot--3{background:var(--gold);transform:scale(1.25)}
     .article-hero img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
     .article-hero__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(18,25,43,.45) 0%,transparent 55%)}
 
@@ -228,10 +270,50 @@
     </div>
   </nav>
 
-  <!-- HERO IMAGE -->
-  <div class="article-hero">
-    <img src="../assets/news.jpg" alt="Faculty Research Colloquium 2025" loading="eager" fetchpriority="high" decoding="async">
-    <div class="article-hero__overlay" aria-hidden="true"></div>
+
+
+  <!-- HERO IMAGE CAROUSEL -->
+  <div class="article-hero" role="region" aria-label="Article photo gallery">
+    <input type="radio" name="news-slide" id="news-slide-1" class="article-carousel__radio" autocomplete="off">
+    <input type="radio" name="news-slide" id="news-slide-2" class="article-carousel__radio" autocomplete="off">
+    <input type="radio" name="news-slide" id="news-slide-3" class="article-carousel__radio" autocomplete="off">
+
+    <div class="article-carousel__viewport">
+      <div class="article-carousel__track">
+        <div class="article-slide">
+          <img src="../assets/news.jpg" alt="Faculty Research Colloquium 2025" loading="eager" fetchpriority="high" decoding="async">
+      
+        </div>
+        <div class="article-slide">
+          <img src="../assets/newss.jpg" alt="Colloquium keynote session" loading="lazy" decoding="async">
+      
+        </div>
+        <div class="article-slide">
+          <img src="../assets/newsss.jpg" alt="Faculty researchers and participants" loading="lazy" decoding="async">
+      
+        </div>
+      </div>
+    </div>
+
+    <div class="article-carousel__nav">
+      <div class="article-carousel__arrows article-carousel__arrows--1">
+        <label for="news-slide-3" class="article-carousel__arrow article-carousel__arrow--prev" aria-label="Previous photo">&#10094;</label>
+        <label for="news-slide-2" class="article-carousel__arrow article-carousel__arrow--next" aria-label="Next photo">&#10095;</label>
+      </div>
+      <div class="article-carousel__arrows article-carousel__arrows--2">
+        <label for="news-slide-1" class="article-carousel__arrow article-carousel__arrow--prev" aria-label="Previous photo">&#10094;</label>
+        <label for="news-slide-3" class="article-carousel__arrow article-carousel__arrow--next" aria-label="Next photo">&#10095;</label>
+      </div>
+      <div class="article-carousel__arrows article-carousel__arrows--3">
+        <label for="news-slide-2" class="article-carousel__arrow article-carousel__arrow--prev" aria-label="Previous photo">&#10094;</label>
+        <label for="news-slide-1" class="article-carousel__arrow article-carousel__arrow--next" aria-label="Next photo">&#10095;</label>
+      </div>
+      <div class="article-carousel__dots">
+        <label for="news-slide-1" class="article-carousel__dot article-carousel__dot--1" aria-label="Photo 1"></label>
+        <label for="news-slide-2" class="article-carousel__dot article-carousel__dot--2" aria-label="Photo 2"></label>
+        <label for="news-slide-3" class="article-carousel__dot article-carousel__dot--3" aria-label="Photo 3"></label>
+      </div>
+    </div>
   </div>
 
   <!-- ARTICLE -->

@@ -367,6 +367,36 @@
       .hero__sub--news { font-size: .78rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     }
 
+    /* ── FACULTIES & DEPARTMENTS INTERACTIVE GRID (PURE CSS) ─ */
+    .school-faculties { padding: 4rem 0; background: var(--off-white); border-top: 1px solid var(--grey-100); border-bottom: 1px solid var(--grey-100); }
+    .sf-radio { display: none; }
+    .sf-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+    .sf-tab { display: inline-block; padding: .5rem 1rem; font-size: .8rem; font-weight: 700; color: var(--navy); background: var(--white); border: 1px solid var(--grey-300); border-radius: 20px; cursor: pointer; transition: background var(--t), color var(--t), border-color var(--t); }
+    .sf-tab:hover { border-color: var(--gold); color: var(--gold); }
+    #sf-all:checked ~ .sf-tabs label[for="sf-all"],
+    #sf-sci:checked ~ .sf-tabs label[for="sf-sci"],
+    #sf-art:checked ~ .sf-tabs label[for="sf-art"],
+    #sf-soc:checked ~ .sf-tabs label[for="sf-soc"],
+    #sf-comp:checked ~ .sf-tabs label[for="sf-comp"],
+    #sf-env:checked ~ .sf-tabs label[for="sf-env"],
+    #sf-edu:checked ~ .sf-tabs label[for="sf-edu"],
+    #sf-mgt:checked ~ .sf-tabs label[for="sf-mgt"] { background: var(--navy); color: var(--white); border-color: var(--gold); }
+    .sdept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; }
+    .sdept-card { background: var(--white); border: 1px solid var(--grey-300); border-left: 4px solid var(--gold); border-radius: var(--radius); padding: 1.25rem; display: flex; flex-direction: column; transition: box-shadow var(--t), transform var(--t); }
+    .sdept-card:hover { box-shadow: 0 6px 20px rgba(18,25,43,.09); transform: translateY(-2px); }
+    .sdept-card__fac { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: .4rem; }
+    .sdept-card__name { font-size: .96rem; font-weight: 800; color: var(--navy); margin-bottom: .45rem; line-height: 1.3; }
+    .sdept-card__degrees { font-size: .78rem; color: var(--grey-500); margin-bottom: .9rem; flex: 1; }
+    .sdept-card__link { font-size: .78rem; font-weight: 700; color: var(--navy-mid); }
+    .sdept-card:hover .sdept-card__link { color: var(--gold); }
+    #sf-sci:checked ~ .sdept-grid .sdept-card:not(.fac-sci),
+    #sf-art:checked ~ .sdept-grid .sdept-card:not(.fac-art),
+    #sf-soc:checked ~ .sdept-grid .sdept-card:not(.fac-soc),
+    #sf-comp:checked ~ .sdept-grid .sdept-card:not(.fac-comp),
+    #sf-env:checked ~ .sdept-grid .sdept-card:not(.fac-env),
+    #sf-edu:checked ~ .sdept-grid .sdept-card:not(.fac-edu),
+    #sf-mgt:checked ~ .sdept-grid .sdept-card:not(.fac-mgt) { display: none; }
+
   </style>
 </head>
 <body>
@@ -568,6 +598,121 @@
           <p class="mandate-card__text">Translating research outputs into practical solutions that address societal challenges across Nasarawa State and Nigeria.</p>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- FACULTIES & DEPARTMENTS INTERACTIVE GRID -->
+  <section class="school-faculties" id="faculties" aria-labelledby="sf-heading">
+    <div class="container">
+      <span class="section-label">Academic Structure</span>
+      <h2 class="section-title" id="sf-heading">Faculties &amp; Departments</h2>
+
+      <input type="radio" name="school-fac" id="sf-all" class="sf-radio" checked>
+      <input type="radio" name="school-fac" id="sf-sci" class="sf-radio">
+      <input type="radio" name="school-fac" id="sf-art" class="sf-radio">
+      <input type="radio" name="school-fac" id="sf-soc" class="sf-radio">
+      <input type="radio" name="school-fac" id="sf-comp" class="sf-radio">
+      <input type="radio" name="school-fac" id="sf-env" class="sf-radio">
+      <input type="radio" name="school-fac" id="sf-edu" class="sf-radio">
+      <input type="radio" name="school-fac" id="sf-mgt" class="sf-radio">
+
+      <div class="sf-tabs" role="tablist" aria-label="Filter departments by faculty">
+        <label for="sf-all" class="sf-tab">All Faculties</label>
+        <label for="sf-sci" class="sf-tab">Science</label>
+        <label for="sf-art" class="sf-tab">Arts</label>
+        <label for="sf-soc" class="sf-tab">Social Sciences</label>
+        <label for="sf-comp" class="sf-tab">Computing</label>
+        <label for="sf-env" class="sf-tab">Environmental Design</label>
+        <label for="sf-edu" class="sf-tab">Education</label>
+        <label for="sf-mgt" class="sf-tab">Management Sciences</label>
+      </div>
+
+      <div class="sdept-grid">
+        <a href="school-programmes.html" class="sdept-card fac-sci">
+          <span class="sdept-card__fac">Faculty of Science</span>
+          <h3 class="sdept-card__name">Department of Chemistry</h3>
+          <p class="sdept-card__degrees">PGD, M.Sc., Ph.D. Chemistry</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-sci">
+          <span class="sdept-card__fac">Faculty of Science</span>
+          <h3 class="sdept-card__name">Department of Microbiology</h3>
+          <p class="sdept-card__degrees">PGD, M.Sc., Ph.D. Microbiology</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-sci">
+          <span class="sdept-card__fac">Faculty of Science</span>
+          <h3 class="sdept-card__name">Department of Mathematics</h3>
+          <p class="sdept-card__degrees">PGD, M.Sc., Ph.D. Mathematics</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-art">
+          <span class="sdept-card__fac">Faculty of Arts</span>
+          <h3 class="sdept-card__name">English &amp; Literary Studies</h3>
+          <p class="sdept-card__degrees">M.A., Ph.D. English &amp; Literature</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-art">
+          <span class="sdept-card__fac">Faculty of Arts</span>
+          <h3 class="sdept-card__name">History &amp; International Studies</h3>
+          <p class="sdept-card__degrees">M.A., Ph.D. History &amp; Diplomacy</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-soc">
+          <span class="sdept-card__fac">Faculty of Social Sciences</span>
+          <h3 class="sdept-card__name">Department of Economics</h3>
+          <p class="sdept-card__degrees">PGD, M.Sc., Ph.D. Economics</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-soc">
+          <span class="sdept-card__fac">Faculty of Social Sciences</span>
+          <h3 class="sdept-card__name">Department of Political Science</h3>
+          <p class="sdept-card__degrees">M.Sc., Ph.D. Political Science</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-comp">
+          <span class="sdept-card__fac">Faculty of Computing</span>
+          <h3 class="sdept-card__name">Department of Computer Science</h3>
+          <p class="sdept-card__degrees">PGD, M.Sc., Ph.D. Computer Science</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-comp">
+          <span class="sdept-card__fac">Faculty of Computing</span>
+          <h3 class="sdept-card__name">Cyber Security &amp; Data Science</h3>
+          <p class="sdept-card__degrees">PGD, M.Sc. Cyber Security</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-env">
+          <span class="sdept-card__fac">Faculty of Environmental Design</span>
+          <h3 class="sdept-card__name">Department of Architecture</h3>
+          <p class="sdept-card__degrees">M.Sc., Ph.D. Architecture</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-env">
+          <span class="sdept-card__fac">Faculty of Environmental Design</span>
+          <h3 class="sdept-card__name">Urban &amp; Regional Planning</h3>
+          <p class="sdept-card__degrees">M.Sc., Ph.D. Urban Planning</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-edu">
+          <span class="sdept-card__fac">Faculty of Education</span>
+          <h3 class="sdept-card__name">Educational Foundations</h3>
+          <p class="sdept-card__degrees">PGDE, M.Ed., Ph.D. Education</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-mgt">
+          <span class="sdept-card__fac">Faculty of Management Sciences</span>
+          <h3 class="sdept-card__name">Business Administration</h3>
+          <p class="sdept-card__degrees">PGDM, MBA, M.Sc., Ph.D.</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
+        <a href="school-programmes.html" class="sdept-card fac-mgt">
+          <span class="sdept-card__fac">Faculty of Management Sciences</span>
+          <h3 class="sdept-card__name">Department of Accounting</h3>
+          <p class="sdept-card__degrees">PGD, M.Sc., Ph.D. Accounting</p>
+          <span class="sdept-card__link">View Programmes &rarr;</span>
+        </a>
       </div>
     </div>
   </section>

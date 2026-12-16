@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Management – Federal University Lafia.">
-  <title>Management | FULAFIA</title>
+  <meta name="description" content="Faculty Staff – Federal University Lafia.">
+  <title>Staff | FULAFIA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -267,7 +267,7 @@
 
         <li><a href="faculty.html">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="management.html" class="active">Management</a></li>
+        <li><a href="management.html" class="active">Staff</a></li>
         <li><a href="departments.html">Departments</a></li>
         <li><a href="news.html">News and Events</a></li>
         <li class="nav-item--portal"><a href="https://portal.fulafia.edu.ng" target="_blank" rel="noopener" class="nav-portal-btn" aria-label="Access FULAFIA Portal"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5zM5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg><span>Portal</span></a></li>
@@ -281,7 +281,7 @@
     <div class="container">
       <div class="page-banner__left">
         <p class="page-banner__eyebrow">Federal University Lafia</p>
-        <h1>Management Team</h1>
+        <h1>Faculty Staff</h1>
       </div>
       <a href="faculty.html" class="page-banner__back" aria-label="Faculty">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
@@ -296,7 +296,7 @@
       <ol>
         <li><a href="https://fulafia.edu.ng">FULAFIA</a></li>
         <li><a href="faculty.html">Faculty of Environmental Design</a></li>
-        <li>Management</li>
+        <li>Staff</li>
       </ol>
     </div>
   </nav>
@@ -305,30 +305,112 @@
        Backend loops through staff post type filtered by current context.
        Each .staff-cat block = one category (e.g. Academic Staff, Admin Staff).
        The whole section below is the WordPress loop output area. -->
-  <section class="management page-content" aria-label="Management Team">
+  <section class="management page-content" aria-label="Faculty Staff">
     <div class="container">
-      
-      <!-- Backend will loop through management members here -->
-      
-      <div class="mgt-grid">
-        <a href="staff-single.html" class="mgt-card" aria-label="View profile for Prof. Kida">
-          <img class="mgt-card__photo" src="../assets/VC.jpg" alt="Dean" loading="lazy">
-          <div class="mgt-card__info">
-            <div class="mgt-card__title">Dean</div>
-            <h3 class="mgt-card__name">Prof. Kida</h3>
-            <div class="mgt-card__role">Faculty of Environmental Design</div>
-            <span class="mgt-card__view">View Profile &rarr;</span>
-          </div>
-        </a>
-        <a href="staff-single.html" class="mgt-card" aria-label="View profile for Mr. John Doe">
-          <img class="mgt-card__photo" src="../assets/staff1.jpg" alt="Faculty Officer" loading="lazy">
-          <div class="mgt-card__info">
-            <div class="mgt-card__title">Faculty Officer</div>
-            <h3 class="mgt-card__name">Mr. John Doe</h3>
-            <div class="mgt-card__role">Administrative Head</div>
-            <span class="mgt-card__view">View Profile &rarr;</span>
-          </div>
-        </a>
+
+      <!-- 1. DEAN -->
+      <div class="staff-cat">
+        <div class="staff-cat__header">
+          <h2>Dean</h2>
+          <div class="staff-cat__line"></div>
+          <span class="staff-cat__count">1 Member</span>
+        </div>
+        <div class="mgt-grid">
+          <a href="staff-single.html" class="mgt-card" aria-label="View profile for Prof. Kida">
+            <img class="mgt-card__photo" src="../assets/VC.jpg" alt="Dean" loading="lazy">
+            <div class="mgt-card__info">
+              <div class="mgt-card__title">Dean</div>
+              <h3 class="mgt-card__name">Prof. Kida</h3>
+              <div class="mgt-card__role">Faculty of Environmental Design</div>
+              <span class="mgt-card__view">View Profile &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. HODs -->
+      <div class="staff-cat">
+        <div class="staff-cat__header">
+          <h2>Heads of Department (HODs)</h2>
+          <div class="staff-cat__line"></div>
+          <span class="staff-cat__count">4 Members</span>
+        </div>
+        <div class="mgt-grid">
+          <a href="staff-single.html" class="mgt-card" aria-label="View profile for Dr. Ibrahim Musa">
+            <img class="mgt-card__photo" src="../assets/staff1.jpg" alt="HOD Architecture" loading="lazy">
+            <div class="mgt-card__info">
+              <div class="mgt-card__title">HOD, Architecture</div>
+              <h3 class="mgt-card__name">Dr. Ibrahim Musa</h3>
+              <div class="mgt-card__role">Department of Architecture</div>
+              <span class="mgt-card__view">View Profile &rarr;</span>
+            </div>
+          </a>
+          <a href="staff-single.html" class="mgt-card" aria-label="View profile for Dr. Amina Bello">
+            <img class="mgt-card__photo" src="../assets/staff2.jpg" alt="HOD Urban and Regional Planning" loading="lazy">
+            <div class="mgt-card__info">
+              <div class="mgt-card__title">HOD, Urban &amp; Regional Planning</div>
+              <h3 class="mgt-card__name">Dr. Amina Bello</h3>
+              <div class="mgt-card__role">Urban &amp; Regional Planning</div>
+              <span class="mgt-card__view">View Profile &rarr;</span>
+            </div>
+          </a>
+          <a href="staff-single.html" class="mgt-card" aria-label="View profile for Dr. Samuel Okafor">
+            <img class="mgt-card__photo" src="../assets/staff3.jpg" alt="HOD Building Technology" loading="lazy">
+            <div class="mgt-card__info">
+              <div class="mgt-card__title">HOD, Building Technology</div>
+              <h3 class="mgt-card__name">Dr. Samuel Okafor</h3>
+              <div class="mgt-card__role">Department of Building Technology</div>
+              <span class="mgt-card__view">View Profile &rarr;</span>
+            </div>
+          </a>
+          <a href="staff-single.html" class="mgt-card" aria-label="View profile for Dr. Grace Danladi">
+            <img class="mgt-card__photo" src="../assets/Director.jpg" alt="HOD Estate Management" loading="lazy">
+            <div class="mgt-card__info">
+              <div class="mgt-card__title">HOD, Estate Management</div>
+              <h3 class="mgt-card__name">Dr. Grace Danladi</h3>
+              <div class="mgt-card__role">Department of Estate Management</div>
+              <span class="mgt-card__view">View Profile &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. NON-TEACHING STAFF -->
+      <div class="staff-cat">
+        <div class="staff-cat__header">
+          <h2>Non-Teaching Staff</h2>
+          <div class="staff-cat__line"></div>
+          <span class="staff-cat__count">3 Members</span>
+        </div>
+        <div class="mgt-grid">
+          <a href="staff-single.html" class="mgt-card" aria-label="View profile for Mr. John Doe">
+            <img class="mgt-card__photo" src="../assets/staff1.jpg" alt="Faculty Officer" loading="lazy">
+            <div class="mgt-card__info">
+              <div class="mgt-card__title">Faculty Officer</div>
+              <h3 class="mgt-card__name">Mr. John Doe</h3>
+              <div class="mgt-card__role">Administrative Head</div>
+              <span class="mgt-card__view">View Profile &rarr;</span>
+            </div>
+          </a>
+          <a href="staff-single.html" class="mgt-card" aria-label="View profile for Mrs. Halima Yusuf">
+            <img class="mgt-card__photo" src="../assets/staff2.jpg" alt="Principal Executive Officer" loading="lazy">
+            <div class="mgt-card__info">
+              <div class="mgt-card__title">Principal Executive Officer</div>
+              <h3 class="mgt-card__name">Mrs. Halima Yusuf</h3>
+              <div class="mgt-card__role">Faculty Registry</div>
+              <span class="mgt-card__view">View Profile &rarr;</span>
+            </div>
+          </a>
+          <a href="staff-single.html" class="mgt-card" aria-label="View profile for Mr. Peter Audu">
+            <img class="mgt-card__photo" src="../assets/staff3.jpg" alt="Confidential Secretary" loading="lazy">
+            <div class="mgt-card__info">
+              <div class="mgt-card__title">Confidential Secretary</div>
+              <h3 class="mgt-card__name">Mr. Peter Audu</h3>
+              <div class="mgt-card__role">Dean&rsquo;s Office</div>
+              <span class="mgt-card__view">View Profile &rarr;</span>
+            </div>
+          </a>
+        </div>
       </div>
 
     </div>

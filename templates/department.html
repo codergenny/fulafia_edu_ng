@@ -444,6 +444,23 @@
       .nav-links a.nav-portal-btn { width: 100%; justify-content: center; padding: .75rem 1rem; border-radius: 6px; min-height: 44px; font-size: .88rem; box-shadow: none; }
     }
 
+    /* ── FEATURED PROGRAMMES ──────────────────────────────── */
+    .dept-programmes { padding: 3rem 0; background: var(--off-white); border-top: 1px solid var(--grey-100); border-bottom: 1px solid var(--grey-100); }
+    .dept-prog__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .dept-prog__head .section-title { margin-bottom: 0; }
+    .dept-prog__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    @media (max-width: 960px) { .dept-prog__grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .dept-prog__grid { grid-template-columns: 1fr; } }
+    .dept-prog-card { background: var(--white); border: 1px solid var(--grey-300); border-top: 3px solid var(--gold); border-radius: var(--radius); padding: 1rem 1.15rem; display: flex; flex-direction: column; transition: box-shadow var(--t), transform var(--t); }
+    .dept-prog-card:hover { box-shadow: 0 6px 18px rgba(18,25,43,.08); transform: translateY(-2px); }
+    .dept-prog-card__level { display: inline-block; align-self: flex-start; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); background: var(--gold-bg); padding: .18rem .55rem; border-radius: 20px; margin-bottom: .5rem; }
+    .dept-prog-card__title { font-size: .92rem; font-weight: 800; color: var(--navy); margin-bottom: .35rem; }
+    .dept-prog-card__desc { font-size: .78rem; color: var(--grey-500); line-height: 1.55; flex: 1; margin-bottom: .75rem; }
+    .dept-prog-card__meta { font-size: .72rem; font-weight: 600; color: var(--navy-mid); padding-top: .55rem; border-top: 1px solid var(--grey-100); }
+    .dept-prog__cta { text-align: center; }
+    .dept-prog__btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--navy); color: var(--white); font-size: .88rem; font-weight: 700; padding: .8rem 1.75rem; border-radius: var(--radius); border-bottom: 3px solid var(--gold); transition: background var(--t), transform var(--t); }
+    .dept-prog__btn:hover { background: var(--navy-mid); transform: translateY(-1px); }
+
   </style>
 </head>
 <body>
@@ -489,6 +506,7 @@
 
 
         <li><a href="department.html" class="active">Home</a></li>
+        <li><a href="dept-programmes.html">Programmes</a></li>
         <li><a href="dept-staff.html">Staff</a></li>
         <li><a href="about.html">About</a></li>
         <li class="has-dropdown">
@@ -521,7 +539,6 @@
           <div class="hero__content">
             
         <p class="hero__eyebrow">Faculty of Environmental Design</p>
-        <p class="hero__faculty"><a href="faculty.html" style="color:rgba(255,255,255,.7);text-decoration:underline;text-underline-offset:3px;">&#8592; Back to Faculty</a></p>
         <h1 class="hero__title">Department of Architecture</h1>
         <p class="hero__sub">Designing Spaces. Shaping Futures.</p>
           </div>
@@ -622,6 +639,47 @@
 
   <!-- 5. ABOUT (ACCORDION) -->
   
+
+  <!-- 5. FEATURED PROGRAMMES -->
+  <section class="dept-programmes" id="programmes" aria-labelledby="prog-heading">
+    <div class="container">
+      <div class="dept-prog__head">
+        <div>
+          <span class="section-label">Academic Offerings</span>
+          <h2 class="section-title" id="prog-heading">Featured Programmes</h2>
+        </div>
+      </div>
+      <div class="dept-prog__grid">
+        <article class="dept-prog-card">
+          <span class="dept-prog-card__level">Undergraduate</span>
+          <h3 class="dept-prog-card__title">B.Sc. Architecture</h3>
+          <p class="dept-prog-card__desc">A comprehensive studio-based undergraduate degree equipping students with architectural design, building science, and sustainable urbanism skills.</p>
+          <div class="dept-prog-card__meta">Duration: 4 Years &bull; Full-Time</div>
+        </article>
+        <article class="dept-prog-card">
+          <span class="dept-prog-card__level">PGD</span>
+          <h3 class="dept-prog-card__title">PGD Architecture</h3>
+          <p class="dept-prog-card__desc">Bridge programme for graduates from allied built-environment disciplines seeking foundational architectural design competencies.</p>
+          <div class="dept-prog-card__meta">Duration: 12&ndash;18 Months &bull; Full-Time</div>
+        </article>
+        <article class="dept-prog-card">
+          <span class="dept-prog-card__level">Postgraduate</span>
+          <h3 class="dept-prog-card__title">M.Sc. Architecture</h3>
+          <p class="dept-prog-card__desc">Advanced professional and research training in architectural design theory, environmental technology, and housing development.</p>
+          <div class="dept-prog-card__meta">Duration: 2 Years &bull; Full-Time</div>
+        </article>
+        <article class="dept-prog-card">
+          <span class="dept-prog-card__level">Doctoral</span>
+          <h3 class="dept-prog-card__title">Ph.D. Architecture</h3>
+          <p class="dept-prog-card__desc">Original doctoral research addressing climate-responsive architecture, heritage conservation, and resilient built environments.</p>
+          <div class="dept-prog-card__meta">Duration: 3&ndash;5 Years &bull; Research</div>
+        </article>
+      </div>
+      <div class="dept-prog__cta">
+        <a href="dept-programmes.html" class="dept-prog__btn">View All Programmes (Classified) &rarr;</a>
+      </div>
+    </div>
+  </section>
 
   <!-- 6. NEWS & EVENTS -->
   <section class="news-events" id="news" aria-labelledby="ne-heading">
